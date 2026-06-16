@@ -1,0 +1,1640 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tokyo After Class | 일월화수 도쿄 일정</title>
+    <meta
+      name="description"
+      content="오전과 오후는 학교 일정이 있는 여행자를 위한, 일월화수 저녁·밤 중심 도쿄 일정 index.html"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #060812;
+        --bg-soft: #0c1020;
+        --panel: rgba(14, 18, 34, 0.82);
+        --panel-strong: rgba(20, 24, 42, 0.94);
+        --line: rgba(255, 255, 255, 0.1);
+        --text: #f5f7ff;
+        --muted: #aab4cf;
+        --accent: #ff5b8f;
+        --accent-2: #8b5cf6;
+        --gold: #ffcb6b;
+        --cyan: #56d6ff;
+        --shadow: 0 28px 60px rgba(0, 0, 0, 0.38);
+        --radius-xl: 30px;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --container: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        font: 400 16px/1.7 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(255, 91, 143, 0.2), transparent 28%),
+          radial-gradient(circle at top right, rgba(139, 92, 246, 0.18), transparent 26%),
+          radial-gradient(circle at 50% 100%, rgba(86, 214, 255, 0.12), transparent 24%),
+          linear-gradient(180deg, #070912 0%, #090d1a 36%, #05060a 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 48px 48px;
+        opacity: 0.22;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 90%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .shell {
+        width: min(calc(100% - 32px), var(--container));
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(18px);
+        background: rgba(7, 10, 18, 0.72);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 16px 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 18px 30px rgba(255, 91, 143, 0.22);
+        font-weight: 800;
+      }
+
+      .brand-text strong {
+        display: block;
+        line-height: 1.1;
+      }
+
+      .brand-text span {
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 16px;
+      }
+
+      .nav a {
+        color: var(--muted);
+        transition: color 180ms ease, transform 180ms ease;
+      }
+
+      .nav a:hover {
+        color: var(--text);
+        transform: translateY(-1px);
+      }
+
+      .hero {
+        padding: 36px 0 24px;
+      }
+
+      .hero-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background:
+          linear-gradient(120deg, rgba(9, 13, 24, 0.92), rgba(9, 13, 24, 0.72) 58%, rgba(9, 13, 24, 0.48)),
+          radial-gradient(circle at 84% 18%, rgba(255, 91, 143, 0.42), transparent 18%),
+          radial-gradient(circle at 86% 78%, rgba(86, 214, 255, 0.18), transparent 18%),
+          linear-gradient(135deg, #11182c 0%, #0b1020 100%);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 18% 20%, rgba(255, 203, 107, 0.2), transparent 16%),
+          radial-gradient(circle at 20% 78%, rgba(139, 92, 246, 0.18), transparent 18%);
+      }
+
+      .hero-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 22px;
+        padding: clamp(24px, 4vw, 44px);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
+        color: #ffe0eb;
+        font-size: 0.9rem;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 0 6px rgba(255, 91, 143, 0.14);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      .hero h1 {
+        margin-top: 18px;
+        font-size: clamp(2.5rem, 6vw, 5.2rem);
+        line-height: 0.96;
+        letter-spacing: -0.06em;
+        max-width: 10ch;
+      }
+
+      .lead {
+        margin-top: 16px;
+        max-width: 62ch;
+        color: #dce3f7;
+        font-size: 1.05rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+        font-weight: 700;
+        transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 18px 30px rgba(139, 92, 246, 0.18);
+      }
+
+      .hero-meta {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+
+      .meta-card,
+      .route-card,
+      .spot-card,
+      .tip-card,
+      .night-card {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        background: var(--panel);
+        box-shadow: 0 14px 24px rgba(0, 0, 0, 0.2);
+      }
+
+      .meta-card {
+        padding: 18px;
+      }
+
+      .meta-card strong {
+        display: block;
+        font-size: 1.9rem;
+        line-height: 1;
+      }
+
+      .meta-card span {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+      }
+
+      .weather-summary {
+        display: grid;
+        gap: 10px;
+      }
+
+      .weather-summary-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: start;
+      }
+
+      .weather-summary-head small {
+        color: var(--muted);
+      }
+
+      .weather-summary-main {
+        display: grid;
+        gap: 4px;
+      }
+
+      .weather-summary-main strong {
+        font-size: 2rem;
+      }
+
+      .weather-summary-main span {
+        color: var(--muted);
+      }
+
+      .weather-summary-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .mini-pill {
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.04);
+        color: #dce4f8;
+        font-size: 0.8rem;
+      }
+
+      .city-glow {
+        position: relative;
+        min-height: 100%;
+        padding: 18px;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)),
+          linear-gradient(135deg, rgba(255, 91, 143, 0.12), rgba(86, 214, 255, 0.1));
+      }
+
+      .skyline {
+        min-height: 280px;
+        border-radius: 24px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background:
+          radial-gradient(circle at 50% 18%, rgba(255, 203, 107, 0.9), transparent 12%),
+          radial-gradient(circle at 28% 68%, rgba(255, 91, 143, 0.92), transparent 16%),
+          radial-gradient(circle at 73% 66%, rgba(86, 214, 255, 0.82), transparent 16%),
+          linear-gradient(180deg, #18213b 0%, #0a1020 100%);
+      }
+
+      .skyline::before,
+      .skyline::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 62%;
+        background: linear-gradient(180deg, transparent, rgba(4, 7, 14, 0.88));
+      }
+
+      .tower {
+        position: absolute;
+        bottom: 0;
+        width: 60px;
+        background: linear-gradient(180deg, rgba(19, 28, 50, 0.95), rgba(5, 8, 15, 1));
+      }
+
+      .tower.t1 {
+        left: 14%;
+        height: 56%;
+      }
+
+      .tower.t2 {
+        left: 31%;
+        height: 69%;
+      }
+
+      .tower.t3 {
+        left: 53%;
+        height: 48%;
+      }
+
+      .tower.t4 {
+        left: 72%;
+        height: 62%;
+      }
+
+      .window {
+        position: absolute;
+        inset: auto 8px 10px;
+        height: 72%;
+        border-radius: 12px 12px 6px 6px;
+        background:
+          linear-gradient(90deg, rgba(255, 203, 107, 0.85) 0 18%, transparent 18% 32%, rgba(255, 203, 107, 0.85) 32% 50%, transparent 50% 68%, rgba(86, 214, 255, 0.78) 68% 84%, transparent 84% 100%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent);
+        opacity: 0.8;
+      }
+
+      .section {
+        padding: 24px 0 0;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .section-header h2 {
+        font-size: clamp(1.5rem, 2.4vw, 2rem);
+        letter-spacing: -0.04em;
+      }
+
+      .section-header p {
+        color: var(--muted);
+        max-width: 58ch;
+      }
+
+      .grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .grid.two {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      .grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid.four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .weather-panel {
+        margin-bottom: 18px;
+        padding: 18px;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: linear-gradient(180deg, rgba(11, 15, 28, 0.9), rgba(12, 16, 32, 0.78));
+        box-shadow: 0 14px 24px rgba(0, 0, 0, 0.2);
+      }
+
+      .weather-panel-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+
+      .weather-panel-head h3 {
+        margin-top: 8px;
+        font-size: 1.2rem;
+        letter-spacing: -0.03em;
+      }
+
+      .weather-panel-head p {
+        color: var(--muted);
+        text-align: right;
+        font-size: 0.92rem;
+      }
+
+      .weather-grid {
+        align-items: stretch;
+      }
+
+      .weather-day {
+        padding: 16px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background:
+          radial-gradient(circle at top right, rgba(86, 214, 255, 0.08), transparent 30%),
+          rgba(255, 255, 255, 0.03);
+        display: grid;
+        gap: 10px;
+        min-height: 100%;
+      }
+
+      .weather-day strong {
+        font-size: 1.12rem;
+        letter-spacing: -0.02em;
+      }
+
+      .weather-temp {
+        font-size: 2rem;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+      }
+
+      .weather-day p {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .route-weather {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.04);
+        display: grid;
+        gap: 4px;
+      }
+
+      .route-weather strong {
+        font-size: 0.96rem;
+      }
+
+      .route-weather span {
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .eat-grid {
+        margin-top: 18px;
+      }
+
+      .eat-card {
+        padding: 16px;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background:
+          radial-gradient(circle at top right, rgba(255, 203, 107, 0.08), transparent 26%),
+          rgba(255, 255, 255, 0.03);
+        display: grid;
+        gap: 12px;
+      }
+
+      .eat-card h3 {
+        font-size: 1.08rem;
+        line-height: 1.25;
+        letter-spacing: -0.03em;
+      }
+
+      .eat-card p {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .eat-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .eat-link {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        gap: 8px;
+        margin-top: 2px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #f8fbff;
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .eat-link:hover {
+        transform: translateY(-1px);
+      }
+
+      .route-card,
+      .spot-card,
+      .tip-card,
+      .night-card {
+        position: relative;
+        overflow: hidden;
+        transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+      }
+
+      .route-card:hover,
+      .spot-card:hover,
+      .tip-card:hover,
+      .night-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 22px 40px rgba(0, 0, 0, 0.32);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .route-card {
+        padding: 18px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .time-pill {
+        width: fit-content;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #ffe8f0;
+        font-size: 0.86rem;
+      }
+
+      .checklist {
+        display: grid;
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      .check {
+        display: flex;
+        gap: 10px;
+        align-items: start;
+        color: #dbe2f6;
+      }
+
+      .check::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        margin-top: 8px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--gold));
+        box-shadow: 0 0 0 5px rgba(255, 203, 107, 0.12);
+        flex: none;
+      }
+
+      .spot-card {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .spot-visual {
+        min-height: 220px;
+        background:
+          radial-gradient(circle at 22% 24%, rgba(255, 203, 107, 0.9), transparent 14%),
+          radial-gradient(circle at 72% 30%, rgba(255, 91, 143, 0.84), transparent 16%),
+          linear-gradient(160deg, #13203a 0%, #080d18 100%);
+        position: relative;
+      }
+
+      .spot-visual::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 48%;
+        background: linear-gradient(180deg, transparent, rgba(5, 7, 12, 0.85));
+      }
+
+      .spot-body,
+      .night-body,
+      .tip-body {
+        padding: 18px;
+      }
+
+      .spot-body h3,
+      .night-body h3,
+      .tip-body h3 {
+        font-size: 1.1rem;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+
+      .spot-body p,
+      .night-body p,
+      .tip-body p {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .spot-meta {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .spot-link {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        gap: 8px;
+        margin-top: 14px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #f8fbff;
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .spot-link:hover {
+        transform: translateY(-1px);
+      }
+
+      .tags {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #dce4f8;
+        font-size: 0.82rem;
+      }
+
+      .night-card {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .night-visual {
+        min-height: 300px;
+        margin: 14px;
+        border-radius: calc(var(--radius-lg) - 6px);
+        overflow: hidden;
+        position: relative;
+        background:
+          radial-gradient(circle at 50% 26%, rgba(255, 203, 107, 0.92), transparent 12%),
+          radial-gradient(circle at 22% 62%, rgba(255, 91, 143, 0.8), transparent 18%),
+          radial-gradient(circle at 76% 58%, rgba(86, 214, 255, 0.76), transparent 16%),
+          linear-gradient(150deg, #1a2240 0%, #0a1020 100%);
+      }
+
+      .night-visual::after {
+        content: "TOKYO NIGHT";
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        font-weight: 900;
+        letter-spacing: 0.22em;
+        color: rgba(255, 255, 255, 0.11);
+        font-size: 1.6rem;
+      }
+
+      .tip-list {
+        margin-top: 16px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .tip-item {
+        display: flex;
+        gap: 10px;
+        align-items: start;
+        color: #dce2f8;
+      }
+
+      .tip-item::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        margin-top: 8px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--cyan), var(--accent));
+        box-shadow: 0 0 0 5px rgba(86, 214, 255, 0.12);
+        flex: none;
+      }
+
+      footer {
+        margin-top: 42px;
+        padding: 28px 0 36px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        color: #aab5cc;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        text-align: center;
+      }
+
+      .footer-name {
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      .socials {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .socials a {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.04);
+        color: #c8d3eb;
+        transition: transform 180ms ease, color 180ms ease, border-color 180ms ease;
+      }
+
+      .socials a:hover {
+        transform: translateY(-2px);
+      }
+
+      .socials a.email:hover {
+        color: #ea4335;
+        border-color: rgba(234, 67, 53, 0.35);
+      }
+
+      .socials a.linkedin:hover {
+        color: #0a66c2;
+        border-color: rgba(10, 102, 194, 0.35);
+      }
+
+      .socials a.github:hover {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+
+      .socials a.instagram:hover {
+        color: #e1306c;
+        border-color: rgba(225, 48, 108, 0.42);
+      }
+
+      .fade-in {
+        animation: fadeUp 640ms ease both;
+      }
+
+      .delay-1 {
+        animation-delay: 90ms;
+      }
+
+      .delay-2 {
+        animation-delay: 180ms;
+      }
+
+      .delay-3 {
+        animation-delay: 260ms;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 1080px) {
+        .hero-grid,
+        .grid.two,
+        .night-card {
+          grid-template-columns: 1fr;
+        }
+
+        .grid.four {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid.three {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .shell {
+          width: min(calc(100% - 20px), var(--container));
+        }
+
+        .topbar-inner,
+        .section-header {
+          flex-direction: column;
+          align-items: start;
+        }
+
+        .nav {
+          justify-content: flex-start;
+        }
+
+        .hero {
+          padding-top: 20px;
+        }
+
+        .hero-grid {
+          padding: 20px;
+        }
+
+        .grid.three {
+          grid-template-columns: 1fr;
+        }
+
+        .grid.four {
+          grid-template-columns: 1fr;
+        }
+
+        .skyline,
+        .night-visual {
+          min-height: 220px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="#top" aria-label="Tokyo After Class 홈으로 이동">
+          <div class="brand-mark">T</div>
+          <div class="brand-text">
+            <strong>Tokyo After Class</strong>
+            <span>일월화수 도쿄 일정</span>
+          </div>
+        </a>
+        <nav class="nav" aria-label="주요 섹션">
+          <a href="#schedule">요일 일정</a>
+          <a href="#spots">밤 명소</a>
+          <a href="#food">야식·맛집</a>
+          <a href="#tips">이동 팁</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="shell hero-card fade-in">
+          <div class="hero-grid">
+            <div>
+              <span class="eyebrow">오전·오후는 학교 일정, 여행은 저녁부터</span>
+              <h1>6/28(일)~7/1(수) 도쿄 저녁·밤 일정</h1>
+              <p class="lead">
+                낮 시간대가 비어 있지 않아도 괜찮습니다. 이 페이지는 6월 28일 일요일부터 7월 1일 수요일까지,
+                매일 저녁과 밤에 바로 적용할 수 있는 도쿄 일정만 모아 정리했습니다. 수업이 끝난 뒤 바로 움직일
+                수 있는 동선, 늦은 시간까지 열려 있는 명소, 그리고 밤에 더 맛있는 음식까지 한 번에 확인할 수
+                있습니다.
+              </p>
+              <div class="hero-actions">
+                <a class="btn primary" href="#schedule">요일별 일정 보기</a>
+                <a class="btn" href="#spots">밤 명소 둘러보기</a>
+              </div>
+            </div>
+
+        <aside class="hero-meta" aria-label="요약 정보">
+          <div class="meta-card fade-in delay-1">
+            <strong>17:00~23:30</strong>
+            <span>학교 일정 이후 바로 이어지는 추천 시간대</span>
+          </div>
+          <div class="meta-card fade-in delay-2">
+            <strong>도보 + 지하철</strong>
+            <span>늦은 밤에도 이동 부담이 적은 루트 위주</span>
+          </div>
+          <div class="meta-card weather-summary fade-in delay-3" id="weather-current" aria-live="polite">
+            <div class="weather-summary-head">
+              <div>
+                <span class="time-pill">실시간 도쿄 날씨</span>
+                <small>로딩 중...</small>
+              </div>
+              <div class="mini-pill" id="weather-updated">업데이트 대기</div>
+            </div>
+            <div class="weather-summary-main">
+              <strong>--°C</strong>
+              <span>현재 날씨를 불러오는 중입니다.</span>
+            </div>
+            <div class="weather-summary-meta">
+              <span class="mini-pill">체감 --°C</span>
+              <span class="mini-pill">강수 --%</span>
+              <span class="mini-pill">바람 --km/h</span>
+            </div>
+          </div>
+          <div class="city-glow meta-card fade-in delay-3">
+            <div class="skyline" aria-hidden="true">
+              <div class="tower t1"><div class="window"></div></div>
+              <div class="tower t2"><div class="window"></div></div>
+              <div class="tower t3"><div class="window"></div></div>
+                  <div class="tower t4"><div class="window"></div></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="schedule">
+        <div class="section-header fade-in">
+          <div>
+            <h2>6/28(일)~7/1(수) 일정표</h2>
+            <p>도쿄 여행 기간 4일 예보를 함께 보면서, 각 날짜의 저녁·밤 동선을 바로 판단할 수 있도록 정리했습니다.</p>
+          </div>
+          <span class="tag">4-Day Night Plan</span>
+        </div>
+        <div class="weather-panel fade-in delay-1" aria-label="도쿄 4일 예보">
+          <div class="weather-panel-head">
+            <div>
+              <span class="time-pill">여행 기간 예보</span>
+              <h3>도쿄 6/28(일)~7/1(수) 저녁·밤 일정에 맞춘 날씨 요약</h3>
+            </div>
+            <p id="weather-status">6/28(일)~7/1(수) 날씨 데이터를 불러오는 중입니다.</p>
+          </div>
+          <div class="grid four weather-grid" id="weather-forecast" aria-live="polite">
+            <article class="weather-day">
+              <span class="time-pill">대기 중</span>
+              <strong>--</strong>
+              <div class="weather-temp">--°</div>
+              <p>예보를 불러오는 중입니다.</p>
+            </article>
+            <article class="weather-day">
+              <span class="time-pill">대기 중</span>
+              <strong>--</strong>
+              <div class="weather-temp">--°</div>
+              <p>예보를 불러오는 중입니다.</p>
+            </article>
+            <article class="weather-day">
+              <span class="time-pill">대기 중</span>
+              <strong>--</strong>
+              <div class="weather-temp">--°</div>
+              <p>예보를 불러오는 중입니다.</p>
+            </article>
+            <article class="weather-day">
+              <span class="time-pill">대기 중</span>
+              <strong>--</strong>
+              <div class="weather-temp">--°</div>
+              <p>예보를 불러오는 중입니다.</p>
+            </article>
+          </div>
+        </div>
+        <div class="grid four">
+          <article class="route-card fade-in delay-1">
+            <span class="time-pill">6/28(일)</span>
+            <h3>도착 적응 + 시부야 첫 야경</h3>
+            <p style="color: var(--muted);">
+              수업이 끝난 뒤 첫날은 가장 부담 없는 동선이 좋습니다. 시부야에서 저녁을 먹고 스크램블
+              교차로와 주변 루프를 짧게 둘러보는 일정으로 시작합니다.
+            </p>
+            <div class="route-weather" data-itinerary-weather="0">
+              <strong>날씨 불러오는 중</strong>
+              <span>시부야 야경에 맞는 실시간 날씨를 확인합니다.</span>
+            </div>
+            <div class="checklist">
+              <div class="check">첫 끼는 역 근처 라멘 또는 덮밥</div>
+              <div class="check">시부야 스크램블에서 첫 사진</div>
+              <div class="check">숙소 복귀가 쉬운 선에서 마무리</div>
+            </div>
+          </article>
+
+          <article class="route-card fade-in delay-2">
+            <span class="time-pill">6/29(월)</span>
+            <h3>도쿄 타워 + 로맨틱한 밤 산책</h3>
+            <p style="color: var(--muted);">
+              월요일은 분위기를 살리는 날입니다. 도쿄 타워 주변에서 야경을 보고, 근처 이자카야나
+              카페로 이어지는 동선을 추천합니다.
+            </p>
+            <div class="route-weather" data-itinerary-weather="1">
+              <strong>날씨 불러오는 중</strong>
+              <span>도쿄 타워 주변 산책에 맞는 실시간 날씨를 확인합니다.</span>
+            </div>
+            <div class="checklist">
+              <div class="check">전망대 마감 시간 사전 체크</div>
+              <div class="check">조명 예쁜 거리에서 천천히 산책</div>
+              <div class="check">디저트로 하루를 부드럽게 마무리</div>
+            </div>
+          </article>
+
+          <article class="route-card fade-in delay-3">
+            <span class="time-pill">6/30(화)</span>
+            <h3>신주쿠 네온 + 야식 중심 코스</h3>
+            <p style="color: var(--muted);">
+              화요일은 조금 더 활기 있게 움직입니다. 신주쿠 골목을 돌며 네온 풍경을 즐기고, 늦게까지
+              하는 맛집에서 야식을 챙기기 좋습니다.
+            </p>
+            <div class="route-weather" data-itinerary-weather="2">
+              <strong>날씨 불러오는 중</strong>
+              <span>신주쿠 네온 산책에 맞는 실시간 날씨를 확인합니다.</span>
+            </div>
+            <div class="checklist">
+              <div class="check">네온 거리와 골목 분위기 둘러보기</div>
+              <div class="check">이자카야, 규카츠, 꼬치구이 중 선택</div>
+              <div class="check">한 지역 안에서 이동 끝내기</div>
+            </div>
+          </article>
+
+          <article class="route-card fade-in delay-2">
+            <span class="time-pill">7/1(수) 오후 출발</span>
+            <h3>체크아웃 + 점심 + 공항 이동</h3>
+            <p style="color: var(--muted);">
+              수요일은 저녁 일정이 없으므로, 늦지 않게 점심을 먹고 기념품을 정리한 뒤 공항으로 이동하는
+              흐름이 좋습니다. 역 근처에서 오래 걷지 않는 동선으로 마무리하세요.
+            </p>
+            <div class="route-weather" data-itinerary-weather="3">
+              <strong>날씨 불러오는 중</strong>
+              <span>오후 출발 전, 공항 이동에 맞는 실시간 날씨를 확인합니다.</span>
+            </div>
+            <div class="checklist">
+              <div class="check">아침 체크아웃 후 캐리어 보관</div>
+              <div class="check">긴자·유라쿠초에서 점심 또는 카페</div>
+              <div class="check">기념품과 편의점 쇼핑 정리</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="spots">
+        <div class="section-header fade-in">
+          <div>
+            <h2>밤에 가기 좋은 도쿄 명소</h2>
+            <p>낮보다 밤에 분위기가 살아나는 장소들만 골라, 이동 부담이 적은 기준으로 정리했습니다.</p>
+          </div>
+          <span class="tag">Night Spots</span>
+        </div>
+        <div class="grid three">
+          <article class="spot-card fade-in delay-1">
+            <div class="spot-visual"></div>
+            <div class="spot-body">
+              <h3>시부야 스크램블</h3>
+              <p>사람과 빛이 교차하는 도쿄의 상징적인 밤 풍경. 짧게 들러도 여행 기분이 바로 납니다.</p>
+              <div class="spot-meta">
+                <span class="time-pill">추천 시간대 · 20:00~22:00</span>
+                <span class="tag">사진 포인트</span>
+                <span class="tag">도보 이동</span>
+                <span class="tag">활기 있는 밤</span>
+              </div>
+              <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=Shibuya%20Scramble%20Crossing" target="_blank" rel="noopener noreferrer">구글맵에서 열기</a>
+            </div>
+          </article>
+
+          <article class="spot-card fade-in delay-2">
+            <div class="spot-visual" style="background:
+              radial-gradient(circle at 28% 28%, rgba(255, 203, 107, 0.92), transparent 14%),
+              radial-gradient(circle at 70% 24%, rgba(139, 92, 246, 0.88), transparent 16%),
+              linear-gradient(160deg, #1c2740 0%, #070c17 100%);"></div>
+            <div class="spot-body">
+              <h3>도쿄 타워 주변</h3>
+              <p>야간 조명이 특히 아름다운 구간입니다. 전망대에 올라가거나 주변 산책만 해도 만족도가 높습니다.</p>
+              <div class="spot-meta">
+                <span class="time-pill">추천 시간대 · 19:00~21:30</span>
+                <span class="tag">로맨틱</span>
+                <span class="tag">전망대</span>
+                <span class="tag">야경</span>
+              </div>
+              <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=Tokyo%20Tower" target="_blank" rel="noopener noreferrer">구글맵에서 열기</a>
+            </div>
+          </article>
+
+          <article class="spot-card fade-in delay-3">
+            <div class="spot-visual" style="background:
+              radial-gradient(circle at 24% 30%, rgba(86, 214, 255, 0.9), transparent 14%),
+              radial-gradient(circle at 72% 22%, rgba(255, 91, 143, 0.8), transparent 16%),
+              linear-gradient(160deg, #182847 0%, #080d16 100%);"></div>
+            <div class="spot-body">
+              <h3>신주쿠 네온 거리</h3>
+              <p>화려한 네온과 골목 분위기를 함께 즐길 수 있어, 밤 산책 코스로 분위기가 좋습니다.</p>
+              <div class="spot-meta">
+                <span class="time-pill">추천 시간대 · 21:00~23:00</span>
+                <span class="tag">번화가</span>
+                <span class="tag">먹거리 많음</span>
+                <span class="tag">짧은 체류</span>
+              </div>
+              <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=Kabukicho%20Shinjuku" target="_blank" rel="noopener noreferrer">구글맵에서 열기</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="food">
+        <div class="section-header fade-in">
+          <div>
+            <h2>긴자 야식·맛집 추천</h2>
+            <p>일정표보다 밀도가 떨어져 보이지 않도록, 긴자 중심의 식당과 직접 열 수 있는 지도 링크를 넉넉하게 넣었습니다.</p>
+          </div>
+          <span class="tag">Late Night Eats</span>
+        </div>
+        <div class="grid two">
+          <article class="night-card fade-in delay-1">
+            <div class="night-visual"></div>
+            <div class="night-body">
+              <span class="time-pill">식사 중심</span>
+              <h3 style="margin-top: 12px;">긴자 중심으로 바로 고를 수 있게</h3>
+              <p>
+                일정표에 비해 이 섹션이 빈약해 보이지 않도록, 긴자에서 바로 들를 수 있는 가게들을 넉넉하게
+                넣었습니다. 저녁에는 캐주얼한 라멘과 이자카야, 수요일 점심에는 스시와 우동을 섞어 쓰기 좋습니다.
+              </p>
+              <div class="tags">
+                <span class="tag">Ginza</span>
+                <span class="tag">Yurakucho</span>
+                <span class="tag">Late night</span>
+                <span class="tag">Maps linked</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tip-card fade-in delay-2">
+            <div class="tip-body">
+              <span class="time-pill">추천 기준</span>
+              <h3 style="margin-top: 12px;">긴자에서 고르면 좋은 기준</h3>
+              <p>
+                도쿄는 늦게까지 문을 여는 곳이 많지만, 이동이 번거로우면 피로도가 금방 올라갑니다. 그래서
+                긴자역, 히가시긴자역, 유라쿠초역처럼 환승이 쉬운 곳을 우선으로 묶었습니다.
+              </p>
+              <div class="tip-list">
+                <div class="tip-item">시부야·신주쿠는 참고용으로만 두고, 이번 버전은 긴자 중심으로 정리</div>
+                <div class="tip-item">수요일 점심은 유라쿠초 쪽으로 빼면 공항 이동이 편함</div>
+                <div class="tip-item">예약이 필요한 곳과 캐주얼한 곳을 섞어서 선택 폭을 넓힘</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid three eat-grid">
+          <article class="eat-card fade-in delay-1">
+            <span class="time-pill">스시</span>
+            <h3>Nemuro Hanamaru Ginza</h3>
+            <p>가볍게 줄 서서 먹기 좋은 회전초밥. 긴자에서 과하게 격식 차리지 않고 한 끼 해결하기 좋습니다.</p>
+            <div class="eat-meta">
+              <span class="tag">긴자</span>
+              <span class="tag">캐주얼</span>
+              <span class="tag">점심/저녁</span>
+            </div>
+            <a class="eat-link" href="https://www.google.com/maps/place/Nemuro%20Hanamaru%20Ginza" target="_blank" rel="noopener noreferrer">구글맵 장소 열기</a>
+          </article>
+
+          <article class="eat-card fade-in delay-2">
+            <span class="time-pill">라멘</span>
+            <h3>Mugi to Olive Ginza</h3>
+            <p>긴자에서 라멘이 땡길 때 쓰기 좋은 선택지. 늦은 시간에도 부담이 덜한 편이라 첫날/둘째 날에 잘 맞습니다.</p>
+            <div class="eat-meta">
+              <span class="tag">긴자</span>
+              <span class="tag">라멘</span>
+              <span class="tag">빠른 식사</span>
+            </div>
+            <a class="eat-link" href="https://www.google.com/maps/place/%EB%AC%B4%EA%B8%B0%ED%86%A0+%EC%98%AC%EB%A6%AC%EB%B8%8C+%EA%B8%B4%EC%9E%90%EC%A0%90/@35.6690038,139.7643604,17z/data=!3m1!4b1!4m6!3m5!1s0x60188be7b3f21b49:0x7ad3e08de0900acf!8m2!3d35.6690038!4d139.7643604!16s%2Fg%2F11b6grstql?entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">구글맵 장소 열기</a>
+          </article>
+
+          <article class="eat-card fade-in delay-3">
+            <span class="time-pill">라멘</span>
+            <h3>Ginza Kagari</h3>
+            <p>긴자에서 조금 더 정교한 라멘을 먹고 싶을 때 넣기 좋습니다. 비 오거나 추운 날에도 만족도가 높은 편입니다.</p>
+            <div class="eat-meta">
+              <span class="tag">긴자</span>
+              <span class="tag">국물</span>
+              <span class="tag">야식</span>
+            </div>
+            <a class="eat-link" href="https://www.google.com/maps/place/%EC%B9%B4%EA%B0%80%EB%A6%AC+%EA%B8%B4%EC%9E%90%EB%B3%B8%EC%A0%90/@35.6712019,139.7613315,17z/data=!3m1!4b1!4m6!3m5!1s0x60188b206409298f:0x82596ca4626f1e33!8m2!3d35.6712019!4d139.7613315!16s%2Fg%2F1ptxjhz19?entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">구글맵 장소 열기</a>
+          </article>
+
+          <article class="eat-card fade-in delay-1">
+            <span class="time-pill">스시</span>
+            <h3>Sukiyabashi Jiro</h3>
+            <p>상징성은 크지만 예약 난도가 높습니다. 특별한 날 후보로만 두고, 실제 일정에는 대체 후보와 같이 넣는 편이 안전합니다.</p>
+            <div class="eat-meta">
+              <span class="tag">긴자 4초메</span>
+              <span class="tag">예약제</span>
+              <span class="tag">특별식</span>
+            </div>
+            <a class="eat-link" href="https://www.google.com/maps/place/%EC%8A%A4%ED%82%A4%EC%95%BC%EB%B0%94%EC%8B%9C%EC%A7%80%EB%A1%9C/@35.6727404,139.7639378,17z/data=!3m1!4b1!4m6!3m5!1s0x60188be5bfbdbc55:0xea447f83d867065!8m2!3d35.6727404!4d139.7639378!16s%2Fm%2F0gfnvj2?entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">구글맵 장소 열기</a>
+          </article>
+
+          <article class="eat-card fade-in delay-2">
+            <span class="time-pill">이자카야</span>
+            <h3>Ginza Lion Beer Hall</h3>
+            <p>맥주와 안주를 편하게 먹기 좋은 긴자 클래식. 야경 보고 너무 무겁지 않게 2차를 넣을 때 잘 맞습니다.</p>
+            <div class="eat-meta">
+              <span class="tag">긴자</span>
+              <span class="tag">이자카야</span>
+              <span class="tag">2차</span>
+            </div>
+            <a class="eat-link" href="https://www.google.com/maps/place/Ginza%20Lion%20Beer%20Hall" target="_blank" rel="noopener noreferrer">구글맵 장소 열기</a>
+          </article>
+
+          <article class="eat-card fade-in delay-3">
+            <span class="time-pill">우동</span>
+            <h3>Tsurutontan Udon Noodle Brasserie Ginza / Yurakucho</h3>
+            <p>늦은 저녁이나 출국 전 점심으로 넣기 좋은 우동 선택지. 긴자와 유라쿠초를 함께 커버하는 느낌으로 쓰기 좋습니다.</p>
+            <div class="eat-meta">
+              <span class="tag">긴자권</span>
+              <span class="tag">면요리</span>
+              <span class="tag">부담 적음</span>
+            </div>
+            <a class="eat-link" href="https://www.google.com/maps/place/%EC%B8%A0%EB%A3%A8%EB%8F%99%ED%83%84+%EA%B8%B4%EC%9E%90%EC%A0%90/@35.6724343,139.7627682,17z/data=!3m1!4b1!4m6!3m5!1s0x60188bef61785ff1:0x80e35d82a60f2aa6!8m2!3d35.6724343!4d139.7627682!16s%2Fg%2F11cm_gk7mh?entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">구글맵 장소 열기</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="tips">
+        <div class="section-header fade-in">
+          <div>
+            <h2>밤 이동 팁</h2>
+            <p>오전·오후를 학교 일정에 쓰는 전제에서, 저녁·밤 이동이 피곤하지 않도록 최소한의 팁만 추렸습니다.</p>
+          </div>
+          <span class="tag">Practical Notes</span>
+        </div>
+        <div class="grid two">
+          <article class="route-card fade-in delay-1">
+            <span class="time-pill">이동</span>
+            <h3>동선은 한 지역에 몰아서 계획하기</h3>
+            <p style="color: var(--muted);">
+              저녁 이후에는 체력과 대중교통 막차 시간이 중요합니다. 시부야, 신주쿠, 도쿄 타워 주변처럼
+              한 구역에 묶어 움직이면 훨씬 여유롭습니다.
+            </p>
+          </article>
+
+          <article class="route-card fade-in delay-2">
+            <span class="time-pill">안전</span>
+            <h3>마지막 일정은 숙소로 돌아가기 쉬운 곳으로</h3>
+            <p style="color: var(--muted);">
+              밤의 마지막 코스는 역이 가깝고, 택시·전철로 돌아가기 쉬운 곳이 좋습니다. 블루아워 이후에는
+              사진보다 이동 편의성을 우선하면 일정이 훨씬 부드럽습니다.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <div class="shell footer-inner">
+        <p>
+          Made by <span class="footer-name">Yena Kim (Yenarue)</span> · <span id="footer-year"></span>
+        </p>
+        <div class="socials" aria-label="소셜 링크">
+          <a class="email" href="mailto:yenarue@gmail.com" title="Email" aria-label="Email">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </a>
+          <a class="linkedin" href="https://www.linkedin.com/in/yena-kim-yenarue" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect width="4" height="12" x="2" y="9"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+          <a class="github" href="https://github.com/yenarue" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+            </svg>
+          </a>
+          <a class="instagram" href="https://www.instagram.com/yenarue" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const footerYear = document.getElementById("footer-year");
+      footerYear.textContent = new Date().getFullYear();
+
+      const weatherCodeMap = {
+        0: "맑음",
+        1: "대체로 맑음",
+        2: "부분적으로 흐림",
+        3: "흐림",
+        45: "안개",
+        48: "짙은 안개",
+        51: "이슬비",
+        53: "이슬비",
+        55: "이슬비",
+        56: "어는 이슬비",
+        57: "어는 이슬비",
+        61: "약한 비",
+        63: "보통 비",
+        65: "강한 비",
+        66: "어는 비",
+        67: "어는 비",
+        71: "약한 눈",
+        73: "보통 눈",
+        75: "강한 눈",
+        77: "눈 알갱이",
+        80: "소나기",
+        81: "소나기",
+        82: "강한 소나기",
+        85: "약한 눈 소나기",
+        86: "강한 눈 소나기",
+        95: "뇌우",
+        96: "뇌우",
+        99: "뇌우",
+      };
+
+      const weatherIconMap = {
+        0: "맑음",
+        1: "맑음",
+        2: "구름",
+        3: "구름",
+        45: "안개",
+        48: "안개",
+        51: "비",
+        53: "비",
+        55: "비",
+        56: "비",
+        57: "비",
+        61: "비",
+        63: "비",
+        65: "비",
+        66: "비",
+        67: "비",
+        71: "눈",
+        73: "눈",
+        75: "눈",
+        77: "눈",
+        80: "비",
+        81: "비",
+        82: "비",
+        85: "눈",
+        86: "눈",
+        95: "뇌우",
+        96: "뇌우",
+        99: "뇌우",
+      };
+
+      const itineraryDays = [
+        {
+          date: "2026-06-28",
+          label: "6/28(일)",
+          title: "시부야 첫 야경",
+          area: "시부야",
+        },
+        {
+          date: "2026-06-29",
+          label: "6/29(월)",
+          title: "도쿄 타워 산책",
+          area: "롯폰기",
+        },
+        {
+          date: "2026-06-30",
+          label: "6/30(화)",
+          title: "신주쿠 네온",
+          area: "신주쿠",
+        },
+        {
+          date: "2026-07-01",
+          label: "7/1(수)",
+          title: "아사쿠사 마무리",
+          area: "아사쿠사",
+        },
+      ];
+
+      const formatTripDate = (value) => {
+        const parts = new Intl.DateTimeFormat("ko-KR", {
+          timeZone: "Asia/Tokyo",
+          month: "numeric",
+          day: "numeric",
+          weekday: "short",
+        }).formatToParts(new Date(value));
+        const month = parts.find((part) => part.type === "month")?.value ?? "";
+        const day = parts.find((part) => part.type === "day")?.value ?? "";
+        const weekday = parts.find((part) => part.type === "weekday")?.value ?? "";
+        return `${month}/${day}(${weekday})`;
+      };
+
+      const classifyWeather = ({ weatherCode, rain, maxTemp, windSpeed }) => {
+        const rainy = rain >= 50 || [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(weatherCode);
+        const stormy = [95, 96, 99].includes(weatherCode);
+        const windy = windSpeed >= 20;
+        const hot = maxTemp >= 30;
+        const cloudy = [1, 2, 3].includes(weatherCode);
+
+        if (stormy) return "stormy";
+        if (rainy) return "rainy";
+        if (hot) return "hot";
+        if (windy) return "windy";
+        if (cloudy) return "cloudy";
+        return "clear";
+      };
+
+      const itineraryAdvice = {
+        clear: [
+          { title: "야외 동선이 좋음", detail: "시부야 스크램블 → Ichiran Shibuya → Uobei Shibuya Dogenzaka" },
+          { title: "야경 산책 적합", detail: "도쿄 타워 주변 → Tsurutontan Roppongi → Torikizoku Roppongi" },
+          { title: "네온 걷기 좋음", detail: "골든가이 둘러보기 → Fūunji → Menya Musashi Shinjuku" },
+          { title: "센소지 마무리", detail: "센소지 야간 산책 → Sushi Zanmai Asakusa → EKIMISE" },
+        ],
+        cloudy: [
+          { title: "짧게 걷기 좋은 밤", detail: "시부야 스트림 → Ichiran Shibuya → 숙소 복귀" },
+          { title: "분위기만 살리기", detail: "도쿄 타워 포인트 촬영 → Tsurutontan Roppongi" },
+          { title: "골목 + 식사 중심", detail: "신주쿠 네온 → Fūunji → Ichiran Shinjuku" },
+          { title: "조용한 마무리", detail: "아사쿠사 산책 → Sushi Zanmai Asakusa → EKIMISE" },
+        ],
+        hot: [
+          { title: "더운 밤이라 짧게", detail: "Miyashita Park → Ichiran Shibuya → 숙소" },
+          { title: "실내 비중을 높이기", detail: "롯폰기 힐즈 → Tsurutontan Roppongi" },
+          { title: "냉방 있는 곳 우선", detail: "신주쿠 서브나드 → Menya Musashi Shinjuku" },
+          { title: "아케이드 위주", detail: "EKIMISE → Sushi Zanmai Asakusa" },
+        ],
+        windy: [
+          { title: "도보를 줄이기", detail: "시부야 역 주변 → Ichiran Shibuya" },
+          { title: "실내 이동 위주", detail: "Roppongi Hills → Tsurutontan Roppongi" },
+          { title: "역세권만 연결", detail: "신주쿠역 → Fūunji → Ichiran Shinjuku" },
+          { title: "복귀 쉬운 루트", detail: "아사쿠사역 → EKIMISE → Sushi Zanmai Asakusa" },
+        ],
+        rainy: [
+          { title: "실내 동선으로 전환", detail: "Shibuya Stream · Miyashita Park · Ichiran Shibuya" },
+          { title: "롯폰기 실내 위주", detail: "Roppongi Hills · Tsurutontan Roppongi · Torikizoku" },
+          { title: "지하가 편한 밤", detail: "신주쿠 서브나드 · Fūunji · Ichiran Shinjuku" },
+          { title: "아사쿠사 아케이드", detail: "EKIMISE · Sushi Zanmai Asakusa · 카페 마무리" },
+        ],
+        stormy: [
+          { title: "숙소 근처로 축소", detail: "가까운 역 주변 식당만 이동 · Ichiran Shibuya" },
+          { title: "우산 동선 최소화", detail: "지하 이동 후 Tsurutontan Roppongi" },
+          { title: "상점가만 이용", detail: "역사 내부 → Fūunji · Ichiran Shinjuku" },
+          { title: "실내 마감", detail: "EKIMISE · Sushi Zanmai Asakusa" },
+        ],
+      };
+
+      const formatWeatherDate = (value) =>
+        new Intl.DateTimeFormat("ko-KR", {
+          timeZone: "Asia/Tokyo",
+          month: "numeric",
+          day: "numeric",
+          weekday: "short",
+        }).format(new Date(value));
+
+      const buildWeatherUrl = () => {
+        const url = new URL("https://api.open-meteo.com/v1/forecast");
+        url.search = new URLSearchParams({
+          latitude: "35.6762",
+          longitude: "139.6503",
+          timezone: "Asia/Tokyo",
+          temperature_unit: "celsius",
+          wind_speed_unit: "kmh",
+          precipitation_unit: "mm",
+          current: "temperature_2m,apparent_temperature,weather_code,wind_speed_10m",
+          start_date: itineraryDays[0].date,
+          end_date: itineraryDays[3].date,
+          daily:
+            "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max",
+        }).toString();
+        return url.toString();
+      };
+
+      const setWeatherError = (message) => {
+        const current = document.getElementById("weather-current");
+        const status = document.getElementById("weather-status");
+        const updated = document.getElementById("weather-updated");
+
+        if (status) status.textContent = message;
+        if (updated) updated.textContent = "오류";
+        if (current) {
+          current.querySelector(".weather-summary-head small").textContent = "불러오기에 실패했습니다.";
+          current.querySelector(".weather-summary-main strong").textContent = "--°C";
+          current.querySelector(".weather-summary-main span").textContent = message;
+        }
+
+        document.querySelectorAll("[data-itinerary-weather]").forEach((card) => {
+          card.querySelector("strong").textContent = "날씨 없음";
+          card.querySelector("span").textContent = message;
+        });
+      };
+
+      const renderWeather = (data) => {
+        if (!data || !data.current || !data.daily) {
+          setWeatherError("날씨 응답 형식이 예상과 다릅니다.");
+          return;
+        }
+
+        const current = document.getElementById("weather-current");
+        const status = document.getElementById("weather-status");
+        const updated = document.getElementById("weather-updated");
+        const forecast = document.getElementById("weather-forecast");
+        const routeWeatherCards = Array.from(document.querySelectorAll("[data-itinerary-weather]"));
+        const now = data.current;
+        const daily = data.daily;
+        const currentLabel = weatherCodeMap[now.weather_code] || "날씨 정보";
+
+        if (current) {
+          current.querySelector(".weather-summary-head small").textContent = `현재 도쿄 · ${currentLabel}`;
+          current.querySelector(".weather-summary-main strong").textContent = `${Math.round(now.temperature_2m)}°C`;
+          current.querySelector(".weather-summary-main span").textContent =
+            `체감 ${Math.round(now.apparent_temperature)}°C · ${currentLabel}`;
+          const pills = current.querySelectorAll(".weather-summary-meta .mini-pill");
+          if (pills[0]) pills[0].textContent = currentLabel;
+          if (pills[1]) pills[1].textContent = `체감 ${Math.round(now.apparent_temperature)}°C`;
+          if (pills[2]) pills[2].textContent = `바람 ${Math.round(now.wind_speed_10m)}km/h`;
+        }
+
+        if (status) status.textContent = "현재값과 4일 예보를 불러왔습니다.";
+        if (updated) {
+          updated.textContent = `업데이트 ${new Intl.DateTimeFormat("ko-KR", {
+            timeZone: "Asia/Tokyo",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          }).format(new Date())}`;
+        }
+
+        if (forecast) {
+          forecast.innerHTML = daily.time
+            .map((time, index) => {
+              const code = daily.weather_code[index];
+              const label = weatherCodeMap[code] || "날씨 정보";
+              const icon = weatherIconMap[code] || "정보";
+              const max = Math.round(daily.temperature_2m_max[index]);
+              const min = Math.round(daily.temperature_2m_min[index]);
+              const rain = Math.round(daily.precipitation_probability_max[index] ?? 0);
+              const wind = Math.round(daily.wind_speed_10m_max[index]);
+
+              return `
+                <article class="weather-day">
+                  <span class="time-pill">${formatWeatherDate(time)}</span>
+                  <strong>${icon} · ${label}</strong>
+                  <div class="weather-temp">${max}° / ${min}°</div>
+                  <p>강수 ${rain}% · 바람 ${wind}km/h</p>
+                </article>
+              `;
+            })
+            .join("");
+        }
+
+        routeWeatherCards.forEach((card, index) => {
+          if (!daily.time[index]) return;
+          const code = daily.weather_code[index];
+          const label = weatherCodeMap[code] || "날씨 정보";
+          const tempMax = Math.round(daily.temperature_2m_max[index]);
+          const tempMin = Math.round(daily.temperature_2m_min[index]);
+          const rain = Math.round(daily.precipitation_probability_max[index] ?? 0);
+          const wind = Math.round(daily.wind_speed_10m_max[index]);
+          const mode = classifyWeather({ weatherCode: code, rain, maxTemp: tempMax, windSpeed: wind });
+          const advice = itineraryAdvice[mode][index];
+          card.querySelector("strong").textContent = `${itineraryDays[index].area} · ${advice.title}`;
+          card.querySelector("span").textContent = `${advice.detail} · ${label} · ${tempMax}° / ${tempMin}° · 강수 ${rain}%`;
+        });
+      };
+
+      fetch(buildWeatherUrl())
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`weather request failed: ${response.status}`);
+          }
+          return response.json();
+        })
+        .then(renderWeather)
+        .catch(() => setWeatherError("실시간 도쿄 날씨를 불러오지 못했습니다."));
+    </script>
+  </body>
+</html>
